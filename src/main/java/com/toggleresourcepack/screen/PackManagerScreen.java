@@ -34,14 +34,9 @@ public class PackManagerScreen extends Screen {
         addRenderableWidget(packList);
 
         addRenderableWidget(Button.builder(
-                Component.translatable("screen.toggle-resource-pack.add_binding"),
-                btn -> addNewBinding()
-        ).bounds(listX, height - 38, listWidth / 2 - 4, 20).build());
-
-        addRenderableWidget(Button.builder(
                 Component.literal("Done"),
                 btn -> onClose()
-        ).bounds(listX + listWidth / 2 + 4, height - 38, listWidth / 2 - 4, 20).build());
+        ).bounds(listX, height - 38, listWidth, 20).build());
     }
 
     private void refreshPackList() {
@@ -52,31 +47,6 @@ public class PackManagerScreen extends Screen {
             if (pack.isRequired()) continue;
             packList.addEntryPublic(new PackEntry(pack));
         }
-    }
-
-    private void addNewBinding() {
-        List<Pack> available = new ArrayList<>(minecraft.getResourcePackRepository().getAvailablePacks());
-        available.removeIf(p -> p.isRequired());
-
-        int freeSlot = ModConfig.getInstance().nextFreeSlot();
-        if (freeSlot < 0) {
-            minecraft.player.sendSystemMessage(Component.literal("All 32 slots are in use! Remove some bindings first."));
-            return;
-        }
-        if (available.isEmpty()) {
-            minecraft.player.sendSystemMessage(Component.literal("No resource packs available."));
-            return;
-        }
-
-        for (Pack pack : available) {
-            if (ModConfig.getInstance().findSlot(pack.getId()).isEmpty()) {
-                ModConfig.getInstance().setBinding(freeSlot, pack.getId());
-                refreshPackList();
-                return;
-            }
-        }
-
-        minecraft.player.sendSystemMessage(Component.literal("All packs are already bound."));
     }
 
     @Override

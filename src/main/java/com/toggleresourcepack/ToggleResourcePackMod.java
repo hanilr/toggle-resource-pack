@@ -8,7 +8,7 @@ import org.slf4j.LoggerFactory;
 
 public class ToggleResourcePackMod implements ClientModInitializer {
     public static final String MOD_ID = "toggle-resource-pack";
-    public static final int SLOT_COUNT = 32;
+    public static final int SLOT_COUNT = 9;
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     @Override

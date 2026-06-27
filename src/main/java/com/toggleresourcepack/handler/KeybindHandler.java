@@ -38,7 +38,7 @@ public class KeybindHandler {
         openGuiBinding = new KeyMapping(
                 "key.toggle-resource-pack.open_gui",
                 InputConstants.Type.KEYSYM,
-                InputConstants.UNKNOWN.getValue(),
+                InputConstants.KEY_U,
                 CATEGORY
         );
         KeyMappingHelper.registerKeyMapping(openGuiBinding);
