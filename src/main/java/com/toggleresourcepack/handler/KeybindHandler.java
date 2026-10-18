@@ -27,7 +27,7 @@ public class KeybindHandler {
             String keyName = "key.toggle-resource-pack.slot." + i;
             KeyMapping mapping = new KeyMapping(
                     keyName,
-                    InputConstants.Type.KEYSYM,
+                    InputConstants.Type.KEYBOARD,
                     InputConstants.UNKNOWN.getValue(),
                     CATEGORY
             );
@@ -37,7 +37,7 @@ public class KeybindHandler {
 
         openGuiBinding = new KeyMapping(
                 "key.toggle-resource-pack.open_gui",
-                InputConstants.Type.KEYSYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_U,
                 CATEGORY
         );
