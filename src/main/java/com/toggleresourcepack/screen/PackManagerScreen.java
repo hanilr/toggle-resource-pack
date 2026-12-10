@@ -68,9 +68,9 @@ public class PackManagerScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor extractor) {
         extractMenuBackground(extractor);
-        super.extractRenderState(extractor, mouseX, mouseY, delta);
+        super.extractRenderState(extractor);
         extractor.centeredText(font, title, width / 2, 15, 0xFFFFFFFF);
         if (listeningSlot >= 0) {
             extractor.centeredText(font, Component.translatable("screen.toggle-resource-pack.press_key"),
@@ -155,7 +155,9 @@ public class PackManagerScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor extractor, int mouseX, int mouseY, boolean hovered, float delta) {
+        public void extractContent(GuiGraphicsExtractor extractor, boolean hovered) {
+            int mouseX = extractor.mouseX();
+            int mouseY = extractor.mouseY();
             int entryX = getX();
             int textY = getY() + (getHeight() - 8) / 2;
             int buttonY = buttonY();

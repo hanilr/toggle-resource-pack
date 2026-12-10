@@ -1,6 +1,6 @@
 # Toggle Resource Pack
 
-A Fabric mod (26.3) that lets you toggle resource packs on/off with keybinds.  
+A Fabric mod (26.4) that lets you toggle resource packs on/off with keybinds.  
 No more digging through the vanilla resource pack menu every time you want to switch packs!
 
 ## Features
@@ -14,8 +14,8 @@ No more digging through the vanilla resource pack menu every time you want to sw
 
 ## Installation
 
-1. Install **Fabric Loader** 0.19.5+ for Minecraft 26.3
-2. Install **Fabric API** 0.163.x+ in your `mods/` folder
+1. Install **Fabric Loader** 0.20.1+ for Minecraft 26.4
+2. Install **Fabric API** 0.169.x+ in your `mods/` folder
 3. Place the built JAR in your `mods/` folder
 4. Launch the game
 
@@ -42,8 +42,8 @@ The GUI key defaults to **U**.
 JAVA_HOME=/path/to/java25 ./gradlew build
 ```
 
-Output: `build/libs/toggle-resource-pack-1.1.0.jar`  
-Requires Java 25 to build (Minecraft 26.3 requirement).
+Output: `build/libs/toggle-resource-pack-1.2.0.jar`  
+Requires Java 25 to build (Minecraft 26.4 requirement).
 
 ## Localization
 
