@@ -1,8 +1,10 @@
 package com.toggleresourcepack;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import com.toggleresourcepack.handler.KeybindHandler;
 import com.toggleresourcepack.config.ModConfig;
+import com.toggleresourcepack.platform.Platforms;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -13,6 +15,7 @@ public class ToggleResourcePackMod implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        Platforms.set(() -> FabricLoader.getInstance().getConfigDir());
         ModConfig.getInstance();
         KeybindHandler.register();
     }
