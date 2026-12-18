@@ -1,0 +1,25 @@
+modLoader = "javafml"
+loaderVersion = "[${forge_major},)"
+license = "MIT"
+
+[[mods]]
+modId = "${id}"
+version = "${version}"
+displayName = "${name}"
+authors = "hanilr"
+description = "Toggle resource packs on/off with keybinds"
+logoFile = "assets/toggle-resource-pack/icon.png"
+
+[[dependencies.${id}]]
+modId = "forge"
+mandatory = true
+versionRange = "[${forge_major},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "CLIENT"
