@@ -9,3 +9,7 @@ bin/
 *.swp
 *.swo
 AGENTS.md
+run/
+logs/
+.kotlin/
+.superpowers/

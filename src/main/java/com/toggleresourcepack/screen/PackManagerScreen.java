@@ -68,9 +68,16 @@ public class PackManagerScreen extends Screen {
     }
 
     @Override
+    //? if >=26.4 {
     public void extractRenderState(GuiGraphicsExtractor extractor) {
+    //?} else {
+    /*public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
+    *///?}
         extractMenuBackground(extractor);
+        //? if >=26.4
         super.extractRenderState(extractor);
+        //? if <26.4
+        //super.extractRenderState(extractor, mouseX, mouseY, delta);
         extractor.centeredText(font, title, width / 2, 15, 0xFFFFFFFF);
         if (listeningSlot >= 0) {
             extractor.centeredText(font, Component.translatable("screen.toggle-resource-pack.press_key"),
@@ -89,7 +96,10 @@ public class PackManagerScreen extends Screen {
                 KeyMapping mapping = KeybindHandler.getSlotBindings().get(slot);
                 if (minecraft != null && minecraft.options != null) {
                     for (KeyMapping other : minecraft.options.keyMappings) {
+                        //? if >=26.2
                         if (other != mapping && other.matches(key)) {
+                        //? if <26.2
+                        //if (other != mapping && other.matches(event)) {
                             other.setKey(InputConstants.UNKNOWN);
                         }
                     }
@@ -155,9 +165,13 @@ public class PackManagerScreen extends Screen {
         }
 
         @Override
+        //? if >=26.4 {
         public void extractContent(GuiGraphicsExtractor extractor, boolean hovered) {
             int mouseX = extractor.mouseX();
             int mouseY = extractor.mouseY();
+        //?} else {
+        /*public void extractContent(GuiGraphicsExtractor extractor, int mouseX, int mouseY, boolean hovered, float delta) {
+        *///?}
             int entryX = getX();
             int textY = getY() + (getHeight() - 8) / 2;
             int buttonY = buttonY();

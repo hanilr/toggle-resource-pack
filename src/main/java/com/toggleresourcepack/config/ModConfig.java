@@ -4,7 +4,8 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import com.toggleresourcepack.ToggleResourcePackMod;
-import net.fabricmc.loader.api.FabricLoader;
+import com.google.gson.JsonSyntaxException;
+import com.toggleresourcepack.platform.Platforms;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
@@ -15,7 +16,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class ModConfig {
-    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("toggle-resource-pack.json");
+    private static final String FILE_NAME = "toggle-resource-pack.json";
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static ModConfig INSTANCE;
 
@@ -28,16 +29,26 @@ public class ModConfig {
         return INSTANCE;
     }
 
+    private static Path configPath() {
+        return Platforms.get().configDir().resolve(FILE_NAME);
+    }
+
+    /** Clears the cached instance so the next access reloads from disk. */
+    static void resetForTests() {
+        INSTANCE = null;
+    }
+
     public static void load() {
-        if (Files.exists(CONFIG_PATH)) {
+        Path configPath = configPath();
+        if (Files.exists(configPath)) {
             try {
-                String json = Files.readString(CONFIG_PATH);
+                String json = Files.readString(configPath);
                 Type type = new TypeToken<ModConfig>() {}.getType();
                 INSTANCE = GSON.fromJson(json, type);
                 if (INSTANCE == null) {
                     INSTANCE = new ModConfig();
                 }
-            } catch (IOException e) {
+            } catch (IOException | JsonSyntaxException e) {
                 ToggleResourcePackMod.LOGGER.error("Failed to load config: {}", e.getMessage());
                 INSTANCE = new ModConfig();
             }
@@ -49,8 +60,9 @@ public class ModConfig {
 
     public static void save() {
         try {
-            Files.createDirectories(CONFIG_PATH.getParent());
-            Files.writeString(CONFIG_PATH, GSON.toJson(INSTANCE));
+            Path configPath = configPath();
+            Files.createDirectories(configPath.getParent());
+            Files.writeString(configPath, GSON.toJson(INSTANCE));
         } catch (IOException e) {
             ToggleResourcePackMod.LOGGER.error("Failed to save config: {}", e.getMessage());
         }

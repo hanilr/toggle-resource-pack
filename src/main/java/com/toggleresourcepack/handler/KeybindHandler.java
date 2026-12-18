@@ -1,60 +1,36 @@
 package com.toggleresourcepack.handler;
 
-import com.mojang.blaze3d.platform.InputConstants;
-import com.toggleresourcepack.ToggleResourcePackMod;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.KeyMapping.Category;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Holds the mod's key mappings. Loader entry points call {@link #createMappings()},
+ * register every returned mapping with their loader, and forward client ticks to
+ * {@link #onClientTick(Minecraft)}.
+ */
 public class KeybindHandler {
-    private static final Identifier CATEGORY_ID = Identifier.fromNamespaceAndPath(ToggleResourcePackMod.MOD_ID, "keys");
-    private static final Category CATEGORY = Category.register(CATEGORY_ID);
-    private static final int SLOT_COUNT = ToggleResourcePackMod.SLOT_COUNT;
-    private static final List<KeyMapping> slotBindings = new ArrayList<>(SLOT_COUNT);
+    private static final List<KeyMapping> slotBindings = new ArrayList<>();
     private static KeyMapping openGuiBinding;
 
     public static List<KeyMapping> getSlotBindings() {
         return slotBindings;
     }
 
-    public static void register() {
-        for (int i = 0; i < SLOT_COUNT; i++) {
-            String keyName = "key.toggle-resource-pack.slot." + i;
-            KeyMapping mapping = new KeyMapping(
-                    keyName,
-                    InputConstants.Type.KEYBOARD,
-                    InputConstants.UNKNOWN.getValue(),
-                    CATEGORY
-            );
-            KeyMappingHelper.registerKeyMapping(mapping);
-            slotBindings.add(mapping);
-        }
+    /** Creates the slot and GUI mappings once and returns all of them for loader registration. */
+    public static List<KeyMapping> createMappings() {
+        slotBindings.clear();
+        slotBindings.addAll(SlotKeys.createSlotMappings(SlotKeys.category()));
+        openGuiBinding = SlotKeys.createOpenGuiMapping(SlotKeys.category());
 
-        openGuiBinding = new KeyMapping(
-                "key.toggle-resource-pack.open_gui",
-                InputConstants.Type.KEYBOARD,
-                InputConstants.KEY_U,
-                CATEGORY
-        );
-        KeyMappingHelper.registerKeyMapping(openGuiBinding);
+        List<KeyMapping> all = new ArrayList<>(slotBindings);
+        all.add(openGuiBinding);
+        return all;
+    }
 
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.player == null) return;
-
-            for (int i = 0; i < SLOT_COUNT; i++) {
-                if (slotBindings.get(i).consumeClick()) {
-                    ResourcePackHandler.toggleSlot(i);
-                }
-            }
-
-            if (openGuiBinding.consumeClick()) {
-                client.setScreenAndShow(new com.toggleresourcepack.screen.PackManagerScreen());
-            }
-        });
+    public static void onClientTick(Minecraft client) {
+        SlotKeys.onClientTick(client, slotBindings, openGuiBinding);
     }
 }
