@@ -2,7 +2,7 @@
 mod.id = "toggle-resource-pack"
 mod.name = "Toggle Resource Pack"
 mod.group = "com.toggleresourcepack"
-mod.version = "1.2.0"
+mod.version = "1.3.0"
 
 deps.fabric_loader = "0.20.1"
 loomx.loom_version = "1.19-SNAPSHOT"
@@ -71,26 +71,26 @@ mod.pack_min = "121"
 mod.pack_max = "121"
 
 
-["26.4"]
+["26.4.1"]
 # Releases to be marked compatible on Modrinth/Curseforge
-mod.mc_releases = ["26.4", "26.4.1"]
+mod.mc_releases = ["26.4.1"]
 
 
-[fabric."26.4"]
+[fabric."26.4.1"]
 # Mod compatibility range in fabric.mod.json
-mod.mc_compat = "~26.4"
-deps.fabric_api = "0.169.3+26.4"
-deps.modmenu = "22.0.0-rc.1"
+mod.mc_compat = "~26.4.1"
+deps.fabric_api = "0.170.0+26.4.1"
+deps.modmenu = "22.0.0-rc.2"
 
 
-[neoforge."26.4"]
-mod.mc_compat = "[26.4, 26.4.1)"
-deps.neo_loader = "26.4.0.34-beta"
+[neoforge."26.4.1"]
+mod.mc_compat = "[26.4.1, 26.5)"
+deps.neo_loader = "26.4.1.3-beta"
 
 
-[forge."26.4"]
-mod.mc_compat = "[26.4, 26.4.1)"
-deps.forge = "26.4-67.0.7"
-deps.forge_major = "67"
+[forge."26.4.1"]
+mod.mc_compat = "[26.4.1, 26.5)"
+deps.forge = "26.4.1-68.0.0"
+deps.forge_major = "68"
 mod.pack_min = "129"
 mod.pack_max = "129"

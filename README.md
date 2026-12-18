@@ -10,7 +10,7 @@ No more digging through the vanilla resource pack menu every time you want to sw
 | 26.1.2 | ✅ | ✅ | ✅ |
 | 26.2 | ✅ | ✅ | ✅ |
 | 26.3 | ✅ | ✅ | ✅ |
-| 26.4 (Fabric also 26.4.1) | ✅ | ✅ | ✅ |
+| 26.4.1 | ✅ | ✅ | ✅ |
 
 Only the exact versions above are built and declared compatible. 26.1 and 26.1.1 are not supported.
 
@@ -67,14 +67,14 @@ Requires Java 25. The project uses [Stonecutter](https://stonecutter.kikugie.dev
 Gradle subproject per Minecraft version and loader, named `<minecraft version>-<loader>`.
 
 ```bash
-JAVA_HOME=/path/to/java25 ./gradlew :26.4-fabric:build     # one target
-JAVA_HOME=/path/to/java25 ./gradlew :26.4-neoforge:build
-JAVA_HOME=/path/to/java25 ./gradlew :26.4-forge:build
+JAVA_HOME=/path/to/java25 ./gradlew :26.4.1-fabric:build     # one target
+JAVA_HOME=/path/to/java25 ./gradlew :26.4.1-neoforge:build
+JAVA_HOME=/path/to/java25 ./gradlew :26.4.1-forge:build
 ```
 
 Output: `versions/<minecraft version>-<loader>/build/libs/toggle-resource-pack-<mod version>-<loader>-mc<minecraft version>.jar`
 
-Build targets: `26.1.2`, `26.2`, `26.3`, `26.4`, each with `fabric`, `neoforge`, and `forge`.
+Build targets: `26.1.2`, `26.2`, `26.3`, `26.4.1`, each with `fabric`, `neoforge`, and `forge`.
 Versions, loader versions, and compatibility ranges live in `stonecutter.properties.toml`.
 Code that differs between loaders or Minecraft versions uses Stonecutter comments (`//? if fabric {`, `//? if >=26.4 {`).
 The first build of each Forge and NeoForge target downloads and prepares Minecraft, which can take several minutes.

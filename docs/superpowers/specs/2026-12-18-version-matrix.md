@@ -8,7 +8,7 @@ NeoForged Maven, Minecraft Forge Maven, Modrinth API for ModMenu).
 | 26.1.2 (covers 26.1, 26.1.1, 26.1.2) | `>=26.1 <26.2` | 0.20.1 | 0.155.5+26.1.2 | 26.1.2.130 | 26.1.2-64.1.7 | 18.1.0-beta.2 |
 | 26.2 | `~26.2` | 0.20.1 | 0.161.2+26.2 | 26.2.0.95 | 26.2-65.1.9 | 20.0.5 |
 | 26.3 | `~26.3` | 0.20.1 | 0.170.0+26.3 | 26.3.0.119 | 26.3-66.1.12 | 21.0.3 |
-| 26.4 (covers 26.4, 26.4.1 on Fabric) | `~26.4` | 0.20.1 | 0.169.3+26.4 (current, known good) | 26.4.0.34-beta | 26.4-67.0.7 | 22.0.0-rc.1 |
+| 26.4.1 | `~26.4.1` | 0.20.1 | 0.170.0+26.4.1 | 26.4.1.3-beta | 26.4.1-68.0.0 | 22.0.0-rc.2 |
 
 Sources: meta.fabricmc.net, maven.fabricmc.net, maven.neoforged.net/releases,
 maven.minecraftforge.net, api.modrinth.com/v2/project/modmenu/version.
