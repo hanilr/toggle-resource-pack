@@ -1,0 +1,20 @@
+# See https://stonecutter.kikugie.dev/wiki/config/properties#centralized-properties
+mod.id = "toggle-resource-pack"
+mod.name = "Toggle Resource Pack"
+mod.group = "com.toggleresourcepack"
+mod.version = "1.2.0"
+
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.19-SNAPSHOT"
+
+
+["26.4"]
+# Releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.4", "26.4.1"]
+
+
+[fabric."26.4"]
+# Mod compatibility range in fabric.mod.json
+mod.mc_compat = "~26.4"
+deps.fabric_api = "0.169.3+26.4"
+deps.modmenu = "22.0.0-rc.1"

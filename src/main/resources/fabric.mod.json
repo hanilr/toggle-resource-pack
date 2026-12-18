@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "${mod_id}",
-  "version": "${mod_version}",
-  "name": "${mod_name}",
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
   "description": "Toggle resource packs on/off with keybinds",
   "authors": ["hanilr"],
   "contact": {},
@@ -18,8 +18,8 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=${loader_version}",
-    "minecraft": ">=${minecraft_version}",
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
     "fabric-api": "*"
   }
 }
