@@ -36,7 +36,10 @@ public final class SlotKeys {
         for (int i = 0; i < ToggleResourcePackMod.SLOT_COUNT; i++) {
             mappings.add(new KeyMapping(
                     slotKeyName(i),
+                    //? if >=26.3
                     InputConstants.Type.KEYBOARD,
+                    //? if <26.3
+                    //InputConstants.Type.KEYSYM,
                     InputConstants.UNKNOWN.getValue(),
                     category
             ));
@@ -47,7 +50,10 @@ public final class SlotKeys {
     public static KeyMapping createOpenGuiMapping(Category category) {
         return new KeyMapping(
                 OPEN_GUI_KEY_NAME,
+                //? if >=26.3
                 InputConstants.Type.KEYBOARD,
+                //? if <26.3
+                //InputConstants.Type.KEYSYM,
                 InputConstants.KEY_U,
                 category
         );
